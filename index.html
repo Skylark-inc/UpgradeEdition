@@ -1,518 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 <title>Skylark Upgrade</title>
-
 <link rel="icon" href="https://endlesspete.github.io/Medotdev/BBA22EA1-962D-44D9-B632-3E823FF06445.png">
 <link rel="apple-touch-icon" href="https://endlesspete.github.io/Medotdev/BBA22EA1-962D-44D9-B632-3E823FF06445.png">
-
 <style>
-:root {
-  color-scheme: light dark;
-  --bg: #f5f5f7;
-  --card: rgba(255,255,255,.82);
-  --text: #1c1c1e;
-  --muted: #6e6e73;
-  --border: rgba(0,0,0,.08);
-  --accent: #007aff;
-  --danger: #ff3b30;
-  --warning: #ff9500;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #09090b;
-    --card: rgba(28,28,30,.78);
-    --text: #f2f2f7;
-    --muted: #a1a1aa;
-    --border: rgba(255,255,255,.1);
-    --accent: #6aa9ff;
-    --danger: #ff6961;
-    --warning: #ffb340;
-  }
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(circle at top, rgba(0,122,255,.16), transparent 42%),
-    var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-}
-
-.container {
-  width: 100%;
-  max-width: 430px;
-}
-
-.hero {
-  text-align: center;
-  margin-bottom: 22px;
-}
-
-.hero-title {
-  margin: 0;
-  font-size: 3rem;
-  font-weight: 850;
-  letter-spacing: -2px;
-  line-height: .95;
-  background: linear-gradient(180deg, #007aff, #003e8a);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-subtitle {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: .98rem;
-  line-height: 1.45;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 34px;
-  padding: 28px 24px;
-  text-align: center;
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 18px 45px rgba(0,0,0,.16);
-}
-
-.badge {
-  display: inline-flex;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(0,122,255,.13);
-  color: var(--accent);
-  font-size: .78rem;
-  font-weight: 800;
-  margin-bottom: 18px;
-}
-
-.title {
-  font-size: 1.7rem;
-  font-weight: 850;
-  letter-spacing: -.8px;
-  line-height: 1.15;
-}
-
-.version {
-  margin-top: 12px;
-  color: var(--muted);
-  line-height: 1.45;
-}
-
-.button {
-  display: block;
-  margin-top: 26px;
-  width: 100%;
-  border-radius: 18px;
-  padding: 16px 18px;
-  background: var(--accent);
-  color: white;
-  font-size: 1rem;
-  font-weight: 750;
-  text-decoration: none;
-}
-
-.button.disabled {
-  opacity: .45;
-  pointer-events: none;
-  background: #8e8e93;
-}
-
-.refresh {
-  margin-top: 12px;
-  border: none;
-  background: transparent;
-  color: var(--accent);
-  font-size: .9rem;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.small {
-  margin-top: 16px;
-  font-size: .84rem;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.small a {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.notice {
-  margin-top: 16px;
-  padding: 13px 14px;
-  border-radius: 18px;
-  font-size: .86rem;
-  font-weight: 650;
-  line-height: 1.45;
-  display: none;
-}
-
-.notice.warning {
-  display: block;
-  color: #5c3900;
-  background: rgba(255,149,0,.16);
-}
-
-.notice.danger {
-  display: block;
-  color: var(--danger);
-  background: rgba(255,59,48,.12);
-}
-
-@media (prefers-color-scheme: dark) {
-  .notice.warning {
-    color: #ffd28a;
-  }
-}
-
-.footer {
-  margin-top: 26px;
-  text-align: center;
-  font-size: .82rem;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.footer a {
-  color: var(--accent);
-  text-decoration: none;
-}
+:root{color-scheme:light dark;--bg:#f2f2f7;--card:#fff;--ink:#1c1c1e;--sub:#636366;--line:rgba(60,60,67,.17);--blue:#0066cc;--button:#007aff;--warn:#895500;--red:#c32637}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--sub:#a1a1aa;--line:rgba(235,235,245,.16);--blue:#64aaff;--button:#0069d9;--warn:#ffd078;--red:#ff858e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}main{max-width:620px;margin:auto;padding: max(18px,env(safe-area-inset-top)) 20px 36px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button,select{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.back{display:inline-flex;align-items:center;gap:6px;min-height:44px}.back span{font-size:30px;line-height:1}h1{font-size:34px;letter-spacing:-1.1px;line-height:1.15;margin:16px 0 8px;font-weight:750}.intro,.footnote{color:var(--sub);font-size:14px;margin:0 0 24px}.label{font-size:13px;text-transform:uppercase;color:var(--sub);margin:25px 16px 8px;letter-spacing:.025em}.group{background:var(--card);border-radius:16px;overflow:hidden}.row{padding:15px 16px}.row+.row{border-top:1px solid var(--line)}.device{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.device span:last-child{color:var(--sub)}.update{padding:20px 17px}.identity{display:flex;align-items:center;gap:15px}.identity img{width:76px;height:76px;border-radius:18px;object-fit:cover;background:var(--bg);flex:none}.identity h2{font-size:21px;line-height:1.22;letter-spacing:-.45px;margin:0 0 5px;overflow-wrap:anywhere}.meta{color:var(--sub);font-size:14px;margin:3px 0}.description{font-size:15px;margin:20px 0 0}.notice{padding:13px 0 0;margin-top:13px;border-top:1px solid var(--line);font-size:14px}.notice strong{display:block;margin-bottom:4px}.notice.warn strong{color:var(--warn)}.notice.danger strong{color:var(--red)}.notice p{margin:0}.actions{display:grid;gap:12px;margin-top:22px}.primary{display:block;background:var(--button);color:white;text-align:center;padding:13px 16px;border-radius:13px;font-weight:650;min-height:48px}.primary:hover{text-decoration:none;filter:brightness(.94)}.secondary{display:block;text-align:center;padding:11px 8px;font-weight:550;min-height:44px}.check{display:block;width:100%;border:0;background:transparent;color:var(--blue);text-align:center;padding:14px}.loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:30px 16px;color:var(--sub);font-size:15px}.spinner{width:21px;height:21px;border:2px solid var(--line);border-top-color:var(--sub);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.manual select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:12px 0}.footer{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 22px;font-size:14px;margin-top:30px}.copyright{text-align:center;font-size:12px;color:var(--sub);margin-top:20px}.credits{margin-top:7px}.tip{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 28px));background:var(--card);border:1px solid var(--line);box-shadow:0 8px 30px #0002;border-radius:18px;padding:15px 44px 15px 16px;font-size:13px;z-index:5;touch-action:pan-y}.tip strong{display:block;font-size:15px;margin-bottom:4px}.tip button{position:absolute;right:8px;top:8px;border:0;background:transparent;color:var(--sub);width:36px;height:36px;font-size:22px}.tip p{margin:0;color:var(--sub)}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 </style>
 </head>
-
-<body>
-
-<div class="container">
-  <div class="hero">
-    <h1 class="hero-title">Skylark Upgrade</h1>
-    <div class="hero-subtitle">
-      Get the Skylark edition built for your device.
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="badge" id="badge">Checking Device</div>
-    <div class="title" id="title">Finding your edition...</div>
-    <div class="version" id="version">Please wait while Skylark checks compatibility.</div>
-
-    <a id="button" class="button disabled" href="#">Checking</a>
-    <button class="refresh" onclick="location.reload()">Check again</button>
-
-    <div class="small" id="small">Loading edition data...</div>
-    <div class="notice" id="notice"></div>
-  </div>
-
-  <div class="footer">
-    <a href="https://x.com/Useskylark" target="_blank">@UseSkylark</a>
-    <br>
-    <a href="https://x.com/endlesspeteinc" target="_blank">@Endlesspeteinc</a>
-  </div>
-</div>
-
+<body><main>
+<a class="back" href="https://skylark-inc.github.io/"><span aria-hidden="true">‹</span> Skylark</a>
+<h1>Skylark Upgrade</h1><p class="intro">Get the Skylark edition built for your device.</p>
+<div class="group"><div class="row device"><span>Device software</span><span id="device">Checking…</span></div></div>
+<div class="label" id="sectionLabel">Software upgrade</div>
+<div class="group" id="loading" role="status"><div class="loading"><span class="spinner" aria-hidden="true"></span>Checking for upgrades…</div></div>
+<section class="group" id="result" hidden aria-live="polite"><div class="update"><div class="identity"><img src="https://endlesspete.github.io/Medotdev/BBA22EA1-962D-44D9-B632-3E823FF06445.png" alt=""><div><h2 id="title"></h2><p class="meta" id="version"></p><p class="meta" id="range"></p></div></div><p class="description" id="description"></p><div id="notices"></div><div class="actions" id="actions" hidden></div></div></section>
+<section class="group manual" id="manual" hidden><div class="row"><label for="osChoice">Choose an iOS or iPadOS version to explore</label><select id="osChoice"></select><button class="check" id="manualGo">Continue</button></div></section>
+<p class="footnote" id="footnote" style="margin:12px 16px 0" hidden>This page checks edition availability, not the version of Skylark installed in Shortcuts.</p>
+<div class="group" style="margin-top:22px"><button class="check" id="refresh">Check Again</button></div>
+<nav class="footer" aria-label="Quick links"><a href="https://skylark-inc.github.io/">Home</a><a href="https://skylark-inc.github.io/Support/">Support</a><a href="https://skylark-inc.github.io/Legal/">Legal</a></nav>
+<div class="copyright">© Skylark <span id="year"></span><div class="credits"><a href="https://x.com/UseSkylark">@UseSkylark</a> · <a href="https://x.com/Terralinkslabs">@Terralinkslabs</a> · <a href="https://x.com/endlesspeteinc">@Endlesspeteinc</a></div></div>
+</main>
 <script>
-const EDITIONS_URL = "/editions.json";
-const UNSUPPORTED_ARTICLE = "https://skylark-inc.github.io/Support/UnsupportedPlatforms/";
-
-const ua = navigator.userAgent;
-
-const isApple =
-  /iPhone|iPad|Macintosh/.test(ua) &&
-  !/Android|Windows|Linux/.test(ua);
-
-let iosVersion = null;
-
-const osMatch = ua.match(/OS (\d+)[._](\d+)/);
-const versionMatch = ua.match(/Version\/(\d+)\.(\d+)/);
-
-if (osMatch) {
-  iosVersion = {
-    major: Number(osMatch[1]),
-    minor: Number(osMatch[2]),
-    text: `${osMatch[1]}.${osMatch[2]}`
-  };
+'use strict';
+const ROOT='https://skylark-inc.github.io', EDITIONS=ROOT+'/editions.json', ERROR=ROOT+'/Error', FIND=ROOT+'/FindEdition', TIP_KEY='skylarkAddToHomeScreenDismissed';
+const $=id=>document.getElementById(id), show=(id,on=true)=>$(id).hidden=!on;
+const str=x=>x==null?'':String(x).trim(), yes=x=>x===true||str(x).toLowerCase()==='true';
+const ua=navigator.userAgent||'', np=navigator.platform||'';
+const ipad=/\biPad\b/i.test(ua)||((/Macintosh/i.test(ua)||/^Mac/i.test(np))&&navigator.maxTouchPoints>1);
+const iphone=/\biPhone\b|\biPod\b/i.test(ua), mac=!ipad&&!iphone&&(/Macintosh/i.test(ua)||/^Mac/i.test(np));
+const platform=ipad?'ipad':iphone?'iphone':mac?'mac':'other', osName=ipad?'iPadOS':'iOS';
+let editions=[],finished=false;
+function parse(x){const s=str(x).replace(/^(?:iOS|iPadOS)\s*/i,'');if(!/^\d+(?:\.\d+){0,2}$/.test(s))return null;const a=s.split('.').map(Number);return [a[0],a[1]||0,a[2]||0];}
+function cmp(a,b){for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]-b[i];return 0;}
+function fmt(v){return v?`${v[0]}.${v[1]}${v[2]?'.'+v[2]:''}`:'Unknown';}
+function detect(){const s=ua.match(/\bVersion\/(\d+(?:\.\d+){1,2})/i),o=ua.match(/(?:iPhone\s+)?OS\s+(\d+)[._](\d+)(?:[._](\d+))?/i);return (s&&parse(s[1]))||(o&&parse([o[1],o[2],o[3]].filter(Boolean).join('.')))||null;}
+function num(e){const m=str(e.edition||e.name).match(/\d+/);return m?Number(m[0]):0;}
+function safe(u){if(!str(u))return '';try{const x=new URL(u,ROOT);return x.protocol==='https:'?x.href:'';}catch{return '';}}
+function pick(v){const list=editions.map(e=>({e,min:parse(e.min),max:parse(e.max)})).filter(x=>x.min&&(!str(x.e.max)||x.max));const exact=list.filter(x=>cmp(v,x.min)>=0&&(!x.max||cmp(v,x.max)<=0)).sort((a,b)=>cmp(b.min,a.min)||num(b.e)-num(a.e));if(exact.length)return {e:exact[0].e,near:false};const near=list.filter(x=>x.max&&x.max[0]===v[0]&&cmp(v,x.max)>0&&cmp(v,x.min)>=0).sort((a,b)=>cmp(b.max,a.max)||num(b.e)-num(a.e));return near.length?{e:near[0].e,near:true}:null;}
+function notice(title,body,type='info'){const el=document.createElement('div');el.className='notice '+type;const h=document.createElement('strong');h.textContent=title;const p=document.createElement('p');p.textContent=body;el.append(h,p);$('notices').append(el);return p;}
+function action(label,url,primary=false){const href=safe(url);if(!href)return;const a=document.createElement('a');a.className=primary?'primary':'secondary';a.href=href;a.textContent=label;$('actions').append(a);show('actions');}
+function base(label,title,version='',range='',description=''){show('loading',false);show('result');show('manual',false);show('footnote',false);$('sectionLabel').textContent=label;$('title').textContent=title;$('version').textContent=version;$('range').textContent=range;$('description').textContent=description;$('notices').replaceChildren();$('actions').replaceChildren();show('actions',false);}
+function render(v){$('device').textContent=mac?'macOS · browsing '+fmt(v):osName+' '+fmt(v);if(cmp(v,[14,3,0])<0){base('Compatibility','Software too old','','','Skylark Editions require iOS or iPadOS 14.3 or later.');action('Learn More',ROOT+'/Support/UnsupportedPlatforms/',true);return;}
+const match=pick(v);if(!match){base('Compatibility','No matching edition','','','No Skylark edition is currently listed for this software version.');action('Find Edition',FIND,true);return;}
+const e=match.e,n=num(e),label=str(e.edition)||'Skylark Edition',version=str(e.version),min=str(e.min),max=str(e.max);base(yes(e.eol)?'Support status':'Recommended upgrade',label,version?'Version '+version:'Version information unavailable',mac?'For iOS / iPadOS '+v[0]:'For '+osName+' '+v[0], 'This is the Skylark edition matched to '+(mac?'the selected software version.':'your device software.'));show('footnote');
+if(yes(e.eol)){notice('End of Life','This edition is no longer supported. Some features and services may no longer function. Downloads are no longer offered.','danger');action('Explore Non-server Skylark',ROOT+'/NonServer/',true);action('About Skylark Obsolete',ROOT+'/Support/Obsolete/');return;}
+if(yes(e.alert)&&str(e.alertMessage))notice('Important notice',str(e.alertMessage),'danger');
+if(yes(e.beta))notice('Beta edition','This edition is under development and may contain bugs or incomplete features. For the best experience, use the latest compatible OS beta where appropriate.','warn');
+if(match.near)notice('Compatibility not yet confirmed','Your selected software is newer than the confirmed maximum ('+max+'), but within the same major OS release.','warn');
+if(v[0]===15)notice('Server compatibility','Some server features may not work on iOS or iPadOS 15 because of changes to Dropbox support.','warn');
+if(mac)notice('Mac compatibility','Skylark may run in Shortcuts on macOS, but its behavior can differ. Choose the appropriate build on the release page; compatibility is not guaranteed.');
+const unavailable=e.available===false||e.downloadable===false||/disabled|unreleased|coming|not available|unsupported/i.test(str(e.status||e.supportStatus));
+const download=unavailable?'':safe(ipad&&n>=26?e.iPadOSLink:e.link),page=safe(e.releasePage)||FIND;
+if(mac){action('View Release Page',page,true);}else if(download){action('Upgrade Now',download,true);action('About This Edition',page);}else{notice('Download unavailable',ipad&&n>=26?'The iPadOS download is currently unavailable. The iPhone build will not be substituted.':'No download is currently available for this edition. Try again later or contact Skylark Support.');action('View Edition Information',page);}
+const p=notice('Before upgrading','Server access, iCloud and the appropriate Shortcuts permissions are required.');p.append(document.createTextNode(' '));const join=document.createElement('a');join.href=ROOT+'/Join/';join.textContent='Request access';p.append(join);
 }
-
-/* iOS 26+ Safari fix */
-if (versionMatch && iosVersion) {
-  const safariMajor = Number(versionMatch[1]);
-  const safariMinor = Number(versionMatch[2]);
-
-  if (safariMajor >= 26 && iosVersion.major <= 18) {
-    iosVersion = {
-      major: safariMajor,
-      minor: safariMinor,
-      text: `${safariMajor}.${safariMinor}`
-    };
-  }
-}
-
-const badge = document.getElementById("badge");
-const title = document.getElementById("title");
-const version = document.getElementById("version");
-const button = document.getElementById("button");
-const small = document.getElementById("small");
-const notice = document.getElementById("notice");
-
-function versionToParts(value) {
-  const text = String(value).replace("iOS", "").trim();
-  const parts = text.split(".");
-
-  return {
-    major: Number(parts[0] || 0),
-    minor: Number(parts[1] || 0),
-    text
-  };
-}
-
-function compareVersions(a, b) {
-  if (a.major !== b.major) return a.major - b.major;
-  return a.minor - b.minor;
-}
-
-function editionNumber(item) {
-  const name = item.edition || "";
-  const match = String(name).match(/\d+/);
-  return match ? Number(match[0]) : 0;
-}
-
-function getEditionName(item) {
-  return item.edition || `Edition ${editionNumber(item)}`;
-}
-
-function getEditionVersion(item) {
-  return item.version ? ` ${item.version}` : "";
-}
-
-function getEditionLink(item) {
-  return item.link || "";
-}
-
-function getMinVersion(item) {
-  return versionToParts(item.min);
-}
-
-function getMaxVersion(item) {
-  return versionToParts(item.max);
-}
-
-function setButton(text, link, disabled = false) {
-  button.textContent = text;
-
-  if (disabled || !link) {
-    button.classList.add("disabled");
-    button.removeAttribute("href");
-  } else {
-    button.classList.remove("disabled");
-    button.href = link;
-  }
-}
-
-function setNotice(message, type = "warning") {
-  notice.textContent = message;
-  notice.className = `notice ${type}`;
-}
-
-function clearNotice() {
-  notice.textContent = "";
-  notice.className = "notice";
-}
-
-function stopUnsupported(status, heading, subtext, note) {
-  badge.textContent = status;
-  title.textContent = heading;
-  version.textContent = subtext;
-
-  setButton("Learn More", UNSUPPORTED_ARTICLE);
-
-  small.innerHTML = `
-    This platform is not supported by Skylark.
-  `;
-
-  setNotice(note, "danger");
-}
-
-function stopPage(status, heading, subtext, note) {
-  badge.textContent = status;
-  title.textContent = heading;
-  version.textContent = subtext;
-
-  setButton("Check again", "", true);
-
-  small.textContent = "Edition data is not available right now.";
-  setNotice(note, "danger");
-}
-
-function isDownloadable(item) {
-  if (!getEditionLink(item)) return false;
-  return true;
-}
-
-async function start() {
-  clearNotice();
-
-  if (!isApple) {
-    stopUnsupported(
-      "Unsupported Platform",
-      "Skylark is made for Apple devices",
-      "Use an iPhone, iPad, or supported Apple device.",
-      "Android, Windows, and Linux devices are not supported."
-    );
-    return;
-  }
-
-  if (!iosVersion) {
-    stopUnsupported(
-      "Version Not Detected",
-      "Skylark could not read your iOS version",
-      "Open this page in Safari on your Apple device.",
-      "Your platform or browser could not be identified."
-    );
-    return;
-  }
-
-  let data;
-
-  try {
-    const response = await fetch(EDITIONS_URL, { cache: "no-store" });
-
-    if (!response.ok) {
-      throw new Error("Unable to load editions.json");
-    }
-
-    data = await response.json();
-  } catch (err) {
-    stopPage(
-      "Edition Data Unavailable",
-      "Skylark could not load edition data",
-      "Please try again later.",
-      "The editions.json file could not be loaded."
-    );
-    return;
-  }
-
-  const editions = Array.isArray(data) ? data : data.editions;
-
-  if (!Array.isArray(editions)) {
-    stopPage(
-      "Invalid Edition Data",
-      "Skylark could not read the edition list",
-      "The editions.json file may be formatted incorrectly.",
-      "Edition data is missing or invalid."
-    );
-    return;
-  }
-
-  const sortedEditions = editions
-    .slice()
-    .sort((a, b) => editionNumber(a) - editionNumber(b));
-
-  let supportedEdition = sortedEditions.find(item => {
-    const min = getMinVersion(item);
-    const max = getMaxVersion(item);
-
-    return (
-      compareVersions(iosVersion, min) >= 0 &&
-      compareVersions(iosVersion, max) <= 0
-    );
-  });
-
-  let unconfirmedSameMajor = false;
-
-  if (!supportedEdition) {
-    supportedEdition = sortedEditions.find(item => {
-      const min = getMinVersion(item);
-      const max = getMaxVersion(item);
-
-      return (
-        iosVersion.major === max.major &&
-        compareVersions(iosVersion, max) > 0 &&
-        compareVersions(iosVersion, min) >= 0
-      );
-    });
-
-    if (supportedEdition) {
-      unconfirmedSameMajor = true;
-    }
-  }
-
-  if (!supportedEdition) {
-    stopUnsupported(
-      "Not Supported",
-      "No Skylark edition is available for this software version",
-      `Detected iOS ${iosVersion.text}.`,
-      "Your software version does not currently match a supported Skylark edition."
-    );
-    return;
-  }
-
-  const editionName = getEditionName(supportedEdition);
-  const editionVersion = getEditionVersion(supportedEdition);
-  const editionLink = getEditionLink(supportedEdition);
-
-  badge.textContent = "Recommended Edition";
-  title.textContent = `Upgrade to ${editionName}`;
-  version.textContent = `This is the Skylark edition built for iOS ${iosVersion.text}.`;
-
-  if (editionLink) {
-    setButton(`Get ${editionName}${editionVersion}`, editionLink);
-  } else {
-    setButton("Download Unavailable", "", true);
-    setNotice("No download is currently available for this edition. Try again later.", "danger");
-  }
-
-  small.innerHTML = `
-    Using the right edition keeps Skylark smoother, cleaner, and better matched to your device.
-  `;
-
-  const messages = [];
-
-  if (supportedEdition.beta === true) {
-    messages.push(
-      `${editionName} is currently in beta. Some features may be unfinished, unstable, or change before release. For the best experience, use the latest software beta available.`
-    );
-  }
-
-  if (supportedEdition.alert === true && supportedEdition.alertMessage) {
-    messages.push(supportedEdition.alertMessage);
-  }
-
-  if (unconfirmedSameMajor) {
-    messages.push(
-      `Your software version is newer than the confirmed range for ${editionName}. The download is available, but compatibility has not yet been confirmed.`
-    );
-  }
-
-  if (messages.length > 0 && editionLink) {
-    setNotice(messages.join(" "), "warning");
-  }
-
-  console.log("Detected iOS:", iosVersion.text);
-  console.log("Recommended edition:", editionName);
-}
-
-start();
-</script>
-
-</body>
-</html>
+function macBrowse(){ $('device').textContent='macOS';base('Compatibility','Explore Skylark on Mac','','','Skylark may run through Shortcuts on macOS, but the experience may differ. Select an iOS or iPadOS version to browse editions.');const sel=$('osChoice');sel.replaceChildren(new Option('Select a version',''));const versions=[...new Set(editions.flatMap(e=>[e.min,e.max]).filter(x=>parse(x)))].sort((a,b)=>cmp(parse(a),parse(b)));for(const v of versions)sel.add(new Option('iOS / iPadOS '+v,v));show('manual');}
+function tip(v){if(mac||!v||v[0]<15||navigator.standalone||matchMedia('(display-mode: standalone)').matches)return;try{if(localStorage.getItem(TIP_KEY))return;}catch{return;}const t=document.createElement('aside');t.className='tip';t.setAttribute('aria-label','Add to Home Screen');const h=document.createElement('strong');h.textContent='Keep Skylark close';const p=document.createElement('p');p.textContent='Add Skylark to your Home Screen from the Safari share sheet.'+(v[0]>=26?' Enable “Open as Web App” for faster access.':'');const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Dismiss');const dismiss=()=>{try{localStorage.setItem(TIP_KEY,'true');}catch{}t.remove();};b.addEventListener('click',dismiss);let x=0;t.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX;},{passive:true});t.addEventListener('touchend',e=>{if(Math.abs(e.changedTouches[0].clientX-x)>65)dismiss();},{passive:true});t.append(h,p,b);document.body.append(t);}
+const watchdog=setTimeout(()=>{if(!finished)location.replace(ERROR);},30000);
+async function start(){try{if(platform==='other'){if(!/Android|Windows|Linux|CrOS/i.test(ua)){location.replace(ERROR);return;} $('device').textContent='Unsupported platform';base('Compatibility','Apple device required','','','Skylark uses Apple Shortcuts on supported devices.');action('Learn More',ROOT+'/Support/UnsupportedPlatforms/',true);return;}const v=mac?null:detect();if(!mac&&!v){location.replace(ERROR);return;}const r=await fetch(EDITIONS,{cache:'no-store',headers:{Accept:'application/json'}});if(!r.ok)throw Error('Edition data unavailable');const d=await r.json();editions=Array.isArray(d)?d:Array.isArray(d?.editions)?d.editions:Array.isArray(d?.skylarkEditions)?d.skylarkEditions:[];if(!editions.length||!editions.some(e=>parse(e.min)))throw Error('Invalid edition data');if(mac)macBrowse();else{render(v);tip(v);}}catch(err){console.error('Skylark Upgrade:',err);location.replace(ERROR);}finally{finished=true;clearTimeout(watchdog);}}
+$('year').textContent=Math.min(9999,new Date().getFullYear());$('refresh').addEventListener('click',()=>location.reload());$('manualGo').addEventListener('click',()=>{const v=parse($('osChoice').value);if(v)render(v);});start();
+</script></body></html>
