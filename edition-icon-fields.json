@@ -1,0 +1,26 @@
+[
+  {
+    "edition": "Edition 2",
+    "icon": "https://skylark-inc.github.io/Skylark-Edition2/Skylrk-2-icon.jpeg"
+  },
+  {
+    "edition": "Edition 3",
+    "icon": "https://skylark-inc.github.io/Skylark-Edition3/Skylrk3-iconchrip.jpeg"
+  },
+  {
+    "edition": "Edition 4",
+    "icon": "https://skylark-inc.github.io/Skylark-Edition4/Skylrk-Edition4-icon.jpeg"
+  },
+  {
+    "edition": "Edition 5",
+    "icon": "https://skylark-inc.github.io/Skylark-Edition5/Skylrk5-appicon.jpeg"
+  },
+  {
+    "edition": "Edition 26",
+    "icon": "https://skylark-inc.github.io/Skylark-Edition26/skylark-edition26-apple-touch-icon.png"
+  },
+  {
+    "edition": "Edition 27",
+    "icon": "https://skylark-inc.github.io/Skylark-Edition27/Skylark-Edition-27-Icon.jpeg"
+  }
+]
